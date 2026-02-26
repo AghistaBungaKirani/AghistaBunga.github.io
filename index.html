@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Fibonacci - DartPad</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9ac9, #ff4da6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+h1 {
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.description {
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+button {
+    background: white;
+    color: #ff2f92;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+}
+
+.image-box {
+    margin-top: 25px;
+}
+
+.image-box img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 1000px;
+    height: 85vh;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    background: #ff4da6;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.close {
+    cursor: pointer;
+    font-size: 22px;
+}
+
+iframe {
+    flex: 1;
+    border: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Program Fibonacci</h1>
+
+        <div class="description">
+            Berikut adalah hasil output program Dart untuk menghitung
+            <b>Fibonacci ke-20</b> 
+            Klik tombol di bawah untuk melihat source code langsung di DartPad.
+        </div>
+
+        <button onclick="openModal()">Lihat Source di DartPad</button>
+
+        <div class="image-box">
+           
+            <img src="fibonacci-output.png" alt="Output Program Fibonacci">
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="dartModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            Source Code DartPad
+            <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+
+      
+        <iframe src="https://dartpad.dev/embed-dart.html?id=159ba57ef97366479c16ef8ac9f2680d"></iframe>
+    </div>
+</div>
+
+<script>
+function openModal() {
+    document.getElementById("dartModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("dartModal").style.display = "none";
+}
+
+window.onclick = function(e) {
+    let modal = document.getElementById("dartModal");
+    if (e.target === modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
